@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title description">
+  <title id="title">Ảnh minh họa lô đất giả lập</title>
+  <desc id="description">Thay ảnh này bằng ảnh lô đất đã được duyệt trước khi công khai.</desc>
+  <rect width="1200" height="800" fill="#e8efe7"/>
+  <path d="M0 560h1200v240H0z" fill="#d2dfd0"/>
+  <path d="M250 570l120-230h460l120 230z" fill="#b9c9b6" stroke="#71836f" stroke-width="8"/>
+  <path d="M480 340v230m240-230v230" stroke="#71836f" stroke-width="5" stroke-dasharray="14 14"/>
+  <text x="600" y="680" text-anchor="middle" fill="#344b38" font-family="Arial, sans-serif" font-size="44">ẢNH MINH HỌA - KHÔNG PHẢI TIN THẬT</text>
+</svg>

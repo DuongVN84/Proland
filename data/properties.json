@@ -1,0 +1,75 @@
+[
+  {
+    "id": "lo-dat-mau-001",
+    "title": "[DỮ LIỆU GIẢ] Lô đất minh họa",
+    "type": "land",
+    "status": "draft",
+    "price": 1680000000,
+    "currency": "VND",
+    "areaM2": 128,
+    "location": {
+      "city": "Tỉnh giả lập",
+      "district": "Huyện minh họa",
+      "ward": "Xã mẫu",
+      "displayText": "Khu vực giả lập - không phải địa chỉ thật"
+    },
+    "landDetails": {
+      "frontageM": 8,
+      "depthM": 16,
+      "useType": "Thông tin mục đích sử dụng giả lập",
+      "useTerm": "Thông tin thời hạn giả lập"
+    },
+    "buildingDetails": null,
+    "legalSummary": "Dữ liệu giả để minh họa cấu trúc; chưa xác minh và không dùng để quảng cáo.",
+    "description": "Đây là nội dung giả lập. Hãy thay bằng mô tả chính xác, được phép công khai và đã kiểm chứng.",
+    "features": [
+      "Đặc điểm giả lập 1",
+      "Đặc điểm giả lập 2"
+    ],
+    "mapUrl": null,
+    "images": [
+      "/properties/lo-dat-mau-001/placeholder.svg"
+    ],
+    "updatedAt": "2026-12-11"
+  },
+  {
+    "id": "nha-pho-mau-002",
+    "title": "[DỮ LIỆU GIẢ] Nhà phố minh họa",
+    "type": "house",
+    "status": "draft",
+    "price": 3200000000,
+    "currency": "VND",
+    "areaM2": 90,
+    "location": {
+      "city": "Tỉnh giả lập",
+      "district": "Huyện minh họa",
+      "ward": "Xã mẫu",
+      "displayText": "Khu vực giả lập - không phải địa chỉ thật"
+    },
+    "landDetails": {
+      "frontageM": 6,
+      "depthM": 15,
+      "useType": "Thông tin mục đích sử dụng giả lập",
+      "useTerm": "Thông tin thời hạn giả lập"
+    },
+    "buildingDetails": {
+      "kind": "Nhà phố giả lập",
+      "constructionAreaM2": 62,
+      "floorAreaM2": 186,
+      "floors": 3,
+      "bedrooms": 3,
+      "bathrooms": 2
+    },
+    "legalSummary": "Dữ liệu giả để minh họa cấu trúc; chưa xác minh và không dùng để quảng cáo.",
+    "description": "Đây là nội dung giả lập. Hãy thay bằng mô tả chính xác, được phép công khai và đã kiểm chứng.",
+    "features": [
+      "Tiện ích giả lập 1",
+      "Tiện ích giả lập 2"
+    ],
+    "mapUrl": null,
+    "images": [
+      "/properties/nha-pho-mau-002/placeholder.svg"
+    ],
+    "updatedAt": "2026-12-11"
+  }
+]

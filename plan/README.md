@@ -17,10 +17,12 @@ Bộ tài liệu này dành cho người mới lập trình, muốn giới thi�
 2. [Chuẩn bị thư mục dữ liệu](./02-chuan-bi-du-lieu.md) — cấu trúc thư mục, ví dụ dữ liệu, ảnh và các lưu ý riêng tư.
 3. [Prompts thực hành](./03-prompts.md) — sao chép từng prompt vào trợ lý lập trình, làm lần lượt và kiểm tra kết quả trước khi sang bước kế tiếp.
 4. [Triển khai Internet và máy chủ riêng](./04-trien-khai.md) — hướng dẫn Cloudflare Pages + Supabase Free, tên miền, kiểm tra sau phát hành và cách đóng gói để chuyển máy chủ.
+5. [Dữ liệu mẫu `properties.json`](../data/properties.json) — hai hồ sơ giả lập (một lô đất, một căn nhà), đang ở trạng thái nháp.
 
 ## Trước khi bắt đầu
 
 - Sao lưu ảnh và tài liệu gốc.
+- Tài liệu gốc mẫu trong `docs/data-samples/` có ảnh giấy tờ và vị trí; thư mục được Git bỏ qua. Không chuyển tài liệu gốc lên GitHub hoặc `public/`.
 - Tập hợp số điện thoại/kênh liên hệ mà bạn thật sự sử dụng, đường dẫn trang cá nhân/doanh nghiệp, danh sách nhà đất và giá đã được phép công bố.
 - Không đưa giấy tờ tùy thân, thông tin chủ sở hữu chưa được phép công khai, địa chỉ nhà riêng nhạy cảm, thông tin đăng nhập hoặc khóa API vào website hay prompt.
 - Tên nhà đất, giá, diện tích, vị trí và tình trạng pháp lý cần được bạn kiểm tra; website không tự xác minh các thông tin này.

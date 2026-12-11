@@ -13,7 +13,7 @@ Tôi là người mới học lập trình và đang làm website giới thiệu
 ## Prompt 2 — Đọc danh sách từ thư mục
 
 ```text
-Hãy triển khai dữ liệu nhà đất đọc từ tệp data/properties.json và ảnh trong public/properties/, không lưu danh sách bất động sản vào cơ sở dữ liệu. Dùng kiểu TypeScript rõ ràng và kiểm tra dữ liệu đầu vào để lỗi sai cấu trúc được báo dễ hiểu. Tạo trang danh sách và trang chi tiết theo id, hiển thị ảnh, loại hình, tình trạng, giá, diện tích, khu vực, mô tả và đặc điểm; định dạng giá VND dễ đọc, xử lý giá null là “Liên hệ”. Tin không còn khả dụng không được trình bày như đang bán. Thêm trạng thái không có tin và ảnh thay thế khi ảnh lỗi. Tạo một bản ghi mẫu được đánh dấu rõ là dữ liệu minh họa để tôi thay, không tự bịa tin thật. Giữ giao diện dễ dùng trên điện thoại. Kiểm tra build và báo các tệp/lệnh tôi cần biết.
+Hãy triển khai dữ liệu nhà đất từ data/properties.json và ảnh đã duyệt trong public/properties/, không lưu danh sách bất động sản vào cơ sở dữ liệu. Đọc schema hiện có và dùng kiểu TypeScript rõ ràng: type land/house; diện tích khu đất riêng với diện tích xây dựng/tổng diện tích sàn; landDetails và buildingDetails; giá null hiển thị “Liên hệ”. Tạo trang danh sách và trang chi tiết theo id; chỉ hiển thị status available, ẩn draft và không trình bày reserved/sold như đang bán. Không đưa nội dung từ docs/data-samples lên website. Hai record hiện tại là dữ liệu GIẢ, chỉ dùng kiểm tra giao diện; không tự biến chúng thành tin thật. Thêm trạng thái không có tin và ảnh thay thế khi ảnh lỗi. Giữ giao diện dễ dùng trên điện thoại. Kiểm tra build và báo các tệp/lệnh tôi cần biết.
 ```
 
 ## Prompt 3 — Kênh liên hệ và biểu mẫu

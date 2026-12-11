@@ -14,10 +14,11 @@ Không làm ở bản đầu: tài khoản khách hàng, thanh toán, bản đ�
 
 ## 2. Chuẩn bị dữ liệu và hình ảnh
 
-1. Sao lưu ảnh gốc; tạo thư mục riêng theo hướng dẫn ở [02-chuan-bi-du-lieu.md](./02-chuan-bi-du-lieu.md).
-2. Chọn ảnh được phép đăng, bỏ thông tin nhạy cảm và kiểm tra ảnh không vô tình để lộ giấy tờ/biển số/người không đồng ý xuất hiện.
-3. Chuẩn hóa từng bất động sản thành một mục dữ liệu JSON; kiểm tra chính tả, giá, đơn vị và thông tin pháp lý.
-4. Chuẩn bị số điện thoại ở định dạng quốc tế và URL chính thức của từng kênh liên hệ.
+1. Giữ tài liệu gốc trong `docs/data-samples/` làm nguồn tham khảo riêng; thư mục này đã được thêm vào `.gitignore` vì chứa ảnh hồ sơ/vị trí. Không đưa tài liệu gốc vào `public/`.
+2. Tạo bản sao ảnh quảng cáo đã được cho phép, gỡ metadata GPS/chữ vị trí nếu cần và đặt vào `public/properties/<id>/`.
+3. Thay hai hồ sơ giả trong `data/properties.json` bằng thông tin đã đối chiếu; tách diện tích đất, diện tích xây dựng và tổng diện tích sàn. Giữ `status: "draft"` đến khi tin được duyệt để công khai.
+4. Chỉ đưa thông tin pháp lý/quy hoạch đã xác minh và được phép công khai; không đăng số thửa/số tờ, mã giấy chứng nhận, lịch sử thế chấp hoặc tọa độ chính xác nếu không có chủ đích rõ ràng.
+5. Chuẩn bị số điện thoại ở định dạng quốc tế và URL chính thức của từng kênh liên hệ.
 
 ## 3. Tạo ứng dụng giao diện
 
