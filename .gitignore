@@ -26,3 +26,11 @@ rustc-ice-*.txt
 # Original real-estate source documents and unprocessed photos
 /docs/data-samples/
 /docs/data-samples.zip
+
+# Node.js and Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.env*
+!.env.example
