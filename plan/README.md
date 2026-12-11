@@ -4,8 +4,9 @@ Bộ tài liệu này dành cho người mới lập trình, muốn giới thi�
 
 ## Đề xuất ngắn gọn
 
-- **Giai đoạn đầu:** dùng Next.js + TypeScript cho website, Supabase cho PostgreSQL và một Supabase Edge Function nhận biểu mẫu khách hàng. Cách này ít phải tự vận hành máy chủ hơn.
+- **Giai đoạn đầu:** dùng Next.js + TypeScript ở chế độ static export, Cloudflare Pages để phát hành website tĩnh miễn phí theo gói hiện có, Supabase PostgreSQL và Supabase Edge Function để nhận biểu mẫu. Cách này ít phải tự vận hành máy chủ hơn; trang web vẫn có thể chạy từ thư mục `out` trên máy chủ riêng.
 - **Danh sách bất động sản:** lưu nội dung trong các tệp JSON và ảnh trong thư mục dự án. Không cần nhập danh sách vào cơ sở dữ liệu. Có thể cập nhật nội dung bằng cách sửa tệp.
+- **Triển khai linh hoạt:** giao diện tĩnh không phụ thuộc máy chủ Node.js đang chạy. Có thể triển khai cùng bản build lên Cloudflare Pages hoặc một máy chủ riêng có Nginx/Caddy; API lưu lead được cấu hình qua URL công khai và có thể là Supabase Edge Function hoặc API riêng.
 - **Rust:** Rust rất tốt, nhưng không bắt buộc để làm website. Với người mới, không nên bắt đầu bằng một backend Rust riêng vì phải tự triển khai và vận hành thêm dịch vụ. Có thể học Rust sau đó để thay thế Edge Function bằng API Axum nếu có nhu cầu.
 - **Liên hệ:** website có biểu mẫu để lưu yêu cầu vào CSDL và các nút gọi điện/Zalo/Messenger/WhatsApp/Viber để mở ứng dụng tương ứng. Tin nhắn gửi trực tiếp qua các ứng dụng này **không tự động được lưu** vào CSDL. Muốn ghi nhận chúng tự động cần tích hợp API/webhook chính thức của từng nền tảng, thường có bước đăng ký và phê duyệt riêng.
 - **Khóa Supabase:** trình duyệt chỉ được dùng khóa `publishable`/`anon` khi cần; không bao giờ đưa `secret`/`service_role` vào mã frontend, JSON công khai, Git hoặc ảnh chụp màn hình. Bản hướng dẫn ưu tiên gửi biểu mẫu qua Edge Function và giữ bí mật máy chủ trong Supabase.
@@ -15,6 +16,7 @@ Bộ tài liệu này dành cho người mới lập trình, muốn giới thi�
 1. [Lộ trình từng bước](./01-ke-hoach.md) — chuẩn bị, xây dựng, kiểm tra và phát hành.
 2. [Chuẩn bị thư mục dữ liệu](./02-chuan-bi-du-lieu.md) — cấu trúc thư mục, ví dụ dữ liệu, ảnh và các lưu ý riêng tư.
 3. [Prompts thực hành](./03-prompts.md) — sao chép từng prompt vào trợ lý lập trình, làm lần lượt và kiểm tra kết quả trước khi sang bước kế tiếp.
+4. [Triển khai Internet và máy chủ riêng](./04-trien-khai.md) — hướng dẫn Cloudflare Pages + Supabase Free, tên miền, kiểm tra sau phát hành và cách đóng gói để chuyển máy chủ.
 
 ## Trước khi bắt đầu
 

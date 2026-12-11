@@ -1,0 +1,96 @@
+# Triển khai lên Internet và chuyển sang máy chủ riêng
+
+## Kiến trúc khuyến nghị
+
+```text
+Khách truy cập
+   |-- mở website tĩnh (HTML/CSS/JS + ảnh) --> Cloudflare Pages
+   |-- gửi biểu mẫu -----------------------> Supabase Edge Function
+                                                   |
+                                                   +--> Supabase PostgreSQL
+```
+
+- **Website:** Next.js static export; mã nguồn và nội dung nằm trong GitHub, bản build nằm ở `out/`.
+- **Hosting miễn phí ban đầu:** Cloudflare Pages, kết nối GitHub để tự build khi cập nhật mã. Có URL dạng `ten-du-an.pages.dev` và HTTPS; mua tên miền riêng là chi phí riêng.
+- **Backend/CSDL:** Supabase Edge Function và PostgreSQL. Supabase tiếp tục lưu lead dù sau này chuyển giao diện sang máy chủ khác.
+- **Khả năng chuyển đổi:** có thể phục vụ cùng thư mục `out/` bằng Nginx/Caddy. Có thể giữ Supabase làm dịch vụ CSDL hoặc thay Function bằng API do bạn tự vận hành.
+
+Website là tĩnh nên không chạy Node.js thường trực ở Cloudflare Pages. Những trang chi tiết theo mã tin cần được tạo khi build. Khi cập nhật tệp JSON hoặc ảnh, cần tạo và phát hành bản build mới.
+
+## Lưu ý gói miễn phí
+
+- Các gói miễn phí có thể đổi giới hạn/điều khoản. Đọc trang giá và điều khoản hiện hành trước khi dùng cho hoạt động kinh doanh; không có cam kết rằng dịch vụ miễn phí luôn còn miễn phí.
+- Cloudflare Pages Free hiện giới hạn số build đồng thời, số build mỗi tháng, số lượng tệp và kích thước mỗi tệp. Hãy xem [giới hạn Pages hiện hành](https://developers.cloudflare.com/pages/platform/limits/). Tối ưu ảnh và không tải lên ảnh gốc quá lớn.
+- Supabase Free có giới hạn dung lượng/tài nguyên; dự án miễn phí không hoạt động có thể bị tạm dừng. Điều đó có thể làm biểu mẫu ngừng lưu lead cho đến khi dự án được mở lại. Xem [giá Supabase hiện hành](https://supabase.com/pricing). Khi lead trở nên quan trọng, cân nhắc gói trả phí, sao lưu phù hợp và thử quy trình khôi phục.
+- Tên miền riêng không nằm trong lựa chọn “miễn phí hoàn toàn”; có thể bắt đầu bằng tên miền `pages.dev`.
+
+## A. Chuẩn bị trước khi phát hành
+
+1. Hoàn tất các bước trong [01-ke-hoach.md](./01-ke-hoach.md) và kiểm tra website trên máy tính/điện thoại.
+2. Tạo GitHub account và kho mã nguồn riêng. Không đẩy `.env.local`, file secrets, bản sao dữ liệu khách hàng hoặc khóa Supabase lên Git.
+3. Kiểm tra `.gitignore` có loại trừ `.env*` (ngoại trừ tệp mẫu an toàn như `.env.example`) và các file build. Nếu đã từng đẩy khóa lên Git, xóa khỏi Git không đủ: thu hồi/tạo khóa mới ngay.
+4. Chạy build static ở máy của bạn. Dự án cần tạo được thư mục `out/`; nếu lệnh build không tạo ra `out`, chưa tiến hành cấu hình Cloudflare.
+5. Hoàn thành schema, RLS và Edge Function trước khi đưa biểu mẫu lên Internet. Dùng dữ liệu thử, không dùng thông tin khách hàng thật.
+
+## B. Tạo Supabase và triển khai biểu mẫu
+
+1. Tạo project Supabase; chọn khu vực gần phần lớn khách truy cập/đội ngũ của bạn nếu khu vực đó có sẵn.
+2. Lưu connection/dashboard access trong trình quản lý mật khẩu. Không chụp hoặc gửi khóa bí mật qua chat.
+3. Áp dụng migration tạo bảng `leads` và RLS. Kiểm tra bằng anon/public access rằng không thể đọc, cập nhật hoặc xóa lead.
+4. Triển khai Function `submit-lead` theo hướng dẫn Supabase hiện hành. Chỉ Function dùng service-role secret để insert sau khi đã xác thực/kiểm tra dữ liệu; không cấp khóa đó cho website.
+5. Vì khách chưa đăng nhập nhưng cần gửi biểu mẫu, Function có thể cần cấu hình không yêu cầu JWT. Chỉ làm vậy sau khi Function giới hạn dữ liệu nhận, kiểm tra consent, áp dụng giới hạn/chống spam và không trả dữ liệu khách về trình duyệt. URL Function vốn công khai; CORS không phải cơ chế xác thực và không ngăn được script gọi thẳng endpoint.
+6. Cấu hình Function chỉ cho phép origin cần thiết: tên miền `pages.dev` dùng thử và tên miền chính thức khi có. Thêm `localhost` trong giai đoạn phát triển; không dùng wildcard `*` như giải pháp bảo mật cho production. CORS là chính sách cho trình duyệt, không thay thế rate limit/chống bot.
+7. Với trang công khai nhận lead, cân nhắc Cloudflare Turnstile (hoặc giải pháp tương đương): trình duyệt gửi token, Function xác minh token bằng secret ở phía máy chủ. Không đánh dấu chống bot là đã hoạt động nếu chỉ thêm widget phía giao diện mà chưa xác minh ở Function.
+8. Thử gửi một lead giả và xác nhận nó xuất hiện trong Dashboard Supabase; thử truy cập đọc bảng bằng quyền công khai và xác nhận bị từ chối. Xóa lead thử sau khi xác nhận.
+
+## C. Đưa website lên Cloudflare Pages
+
+1. Tạo kho GitHub, đẩy mã nguồn đã kiểm tra lên nhánh `main`. Không đẩy khóa hay file môi trường thật.
+2. Đăng nhập Cloudflare Dashboard → **Workers & Pages** → tạo ứng dụng Pages → kết nối GitHub và chọn đúng repository/nhánh.
+3. Chọn preset **Next.js (Static HTML Export)**. Theo hướng dẫn Cloudflare hiện hành, cấu hình điển hình là:
+   - Build command: `npm run build` nếu `package.json` có script build gọi `next build`; nếu không, dùng lệnh build tương ứng trong dự án.
+   - Build output directory: `out`
+   - Root directory: thư mục chứa `package.json` (nếu ứng dụng nằm trong thư mục con của repo).
+4. Nếu có cấu hình biến `NEXT_PUBLIC_LEADS_API_URL`, đặt đúng URL Supabase Function trong cấu hình build của Cloudflare. Đây là URL công khai, không phải secret. Nếu Supabase gateway cần header `apikey`, chỉ cấu hình publishable/anon key được thiết kế để công khai; key này vẫn cần RLS an toàn và không thể thay thế kiểm tra ở Function. Giá trị biến `NEXT_PUBLIC_*` được nhúng vào mã tải xuống bởi trình duyệt; tuyệt đối không dùng tiền tố đó cho khóa secret/service-role.
+5. Bắt đầu deployment và chờ trạng thái thành công. Mở URL `*.pages.dev`, kiểm tra trang chủ, trang chi tiết, ảnh và liên kết trên điện thoại.
+6. Gửi một lead thử. Kiểm tra thông báo thành công, bản ghi trong Supabase và quyền không thể đọc dữ liệu từ website. Nếu lỗi, xem log Function/Pages đã lọc thông tin nhạy cảm; không chia sẻ ảnh chụp chứa secrets.
+7. Với mỗi cập nhật dữ liệu nhà đất: cập nhật JSON/ảnh đã kiểm duyệt → commit/push → chờ Pages build → kiểm tra URL live. Tin đã bán cần được ẩn/cập nhật nhanh.
+
+Cloudflare có thể tạo preview deployment cho thay đổi. Không kết nối preview với môi trường chứa lead thật nếu chưa có chủ đích; dùng CORS/env riêng hoặc chỉ kiểm thử bằng dữ liệu giả.
+
+## D. Tên miền riêng (tùy chọn)
+
+1. Mua tên miền từ nhà đăng ký phù hợp (có phí gia hạn hằng năm); có thể bỏ qua bước này lúc đầu.
+2. Thêm tên miền trong Pages → **Custom domains** và làm theo chỉ dẫn DNS mà Cloudflare cung cấp. Tránh tự đoán giá trị bản ghi.
+3. Chờ trạng thái tên miền/HTTPS hoạt động; kiểm tra cả `www` và tên miền gốc nếu cấu hình cả hai.
+4. Cập nhật allowlist CORS của Edge Function theo origin chính thức, ví dụ `https://www.tenmiencuaban.vn`. Cập nhật URL liên hệ/SEO nếu cần.
+5. Kiểm tra website và gửi lead thử trên tên miền chính thức. Sau đó xóa dữ liệu thử.
+
+## E. Chuyển website tĩnh sang VPS tự thuê
+
+Static export có thể phục vụ bởi web server bất kỳ. Tham khảo [Next.js Static Exports](https://nextjs.org/docs/app/guides/static-exports) và [Cloudflare hướng dẫn deploy Next.js static site](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/).
+
+1. Giữ mã nguồn, JSON, ảnh, migration và Function trong kho Git; không phụ thuộc tính năng runtime độc quyền của Cloudflare Pages.
+2. Build production để tạo `out/`. Có thể dùng Docker multi-stage: giai đoạn đầu cài dependencies và chạy build; giai đoạn cuối dùng Nginx/Caddy phục vụ nội dung trong `out/`. Dockerfile do dự án tạo cần copy đúng thư mục output.
+3. Đưa container lên VPS, chỉ mở cổng web cần thiết; trỏ DNS tên miền về VPS và bật HTTPS bằng Caddy hoặc Nginx + chứng chỉ TLS.
+4. Giữ biến URL API ngoài mã nguồn. Nếu tiếp tục dùng Supabase, cấu hình website gọi Supabase Edge Function, cập nhật CORS với tên miền mới và giữ secrets trong Supabase.
+5. Nếu muốn bỏ phụ thuộc vào Edge Function, triển khai API riêng (ví dụ Axum/Rust) ở VPS; API đó gọi Supabase/PostgreSQL từ server bằng secret được lưu trong secret manager/biến môi trường máy chủ, không nằm trong frontend. Bổ sung kiểm tra dữ liệu, rate limit, log an toàn, backup/monitoring và cập nhật bảo mật.
+6. Chạy cùng checklist kiểm thử như Cloudflare Pages: đường dẫn chi tiết, ảnh, HTTPS, biểu mẫu, quyền RLS, lead thử và khôi phục khi deploy lỗi.
+
+**Lưu ý:** VPS “tự thuê” thường không miễn phí và bạn chịu trách nhiệm cập nhật hệ điều hành, firewall, TLS, sao lưu, uptime và khôi phục. Đừng tự host PostgreSQL/Supabase chỉ để tiết kiệm vài thao tác nếu chưa có kinh nghiệm vận hành dữ liệu.
+
+## F. Giới hạn của static export
+
+- Không có Next.js API routes/Server Actions hay xử lý bí mật phía website tĩnh; biểu mẫu cần gọi API riêng.
+- Tạo trang chi tiết từ danh sách có sẵn lúc build; khi thêm/xóa tin phải build và deploy lại.
+- Không có truy vấn CSDL nhà đất lúc chạy. Đây là chủ ý để nội dung tin vẫn đọc từ thư mục.
+- `NEXT_PUBLIC_*` là thông tin công khai trong browser bundle; chỉ dùng cho URL/API key được thiết kế để công khai.
+- CORS không bảo vệ endpoint trước ứng dụng gọi trực tiếp. Function public cần xác thực, chống spam/rate limit và chính sách dữ liệu tối thiểu.
+
+## Liên kết tài liệu chính thức
+
+- [Cloudflare: Next.js static site trên Pages](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/)
+- [Cloudflare Pages: giới hạn hiện hành](https://developers.cloudflare.com/pages/platform/limits/)
+- [Next.js: Static Exports](https://nextjs.org/docs/app/guides/static-exports)
+- [Supabase: giá và giới hạn gói](https://supabase.com/pricing)
+- [Supabase: tài liệu Edge Functions](https://supabase.com/docs/guides/functions)
