@@ -1,0 +1,39 @@
+# Prompts thực hành
+
+Sao chép **từng prompt một** vào trợ lý lập trình khi đang mở đúng thư mục dự án trong VS Code. Đọc phần việc trợ lý định làm, xem các tệp đã thay đổi và chạy lệnh kiểm tra trước khi chuyển prompt tiếp theo. Không dán mật khẩu, khóa API, thông tin khách hàng thật hay giấy tờ cá nhân vào prompt.
+
+## Prompt 1 — Khởi tạo ứng dụng
+
+```text
+Tôi là người mới học lập trình và đang làm website giới thiệu bất động sản. Hãy xem cấu trúc dự án hiện tại trước, không xóa hoặc ghi đè các thay đổi có sẵn. Nếu dự án chưa có ứng dụng, hãy tạo website Next.js dùng TypeScript theo mẫu App Router ổn định hiện nay. Dùng tiếng Việt cho nội dung giao diện, thiết kế responsive ưu tiên điện thoại, dễ đọc và dễ sử dụng. Tạo trang chủ tối giản với khu vực tiêu đề, giới thiệu, tin nổi bật và nút liên hệ; chưa thêm dữ liệu giả như thể là tin thật. Hướng dẫn tôi bằng các bước ngắn: cần cài gì, chạy lệnh nào và mở trang ở đâu. Không tạo backend Rust ở giai đoạn này. Chạy kiểm tra/build phù hợp và báo chính xác kết quả, không che lỗi.
+```
+
+## Prompt 2 — Đọc danh sách từ thư mục
+
+```text
+Hãy triển khai dữ liệu nhà đất đọc từ tệp data/properties.json và ảnh trong public/properties/, không lưu danh sách bất động sản vào cơ sở dữ liệu. Dùng kiểu TypeScript rõ ràng và kiểm tra dữ liệu đầu vào để lỗi sai cấu trúc được báo dễ hiểu. Tạo trang danh sách và trang chi tiết theo id, hiển thị ảnh, loại hình, tình trạng, giá, diện tích, khu vực, mô tả và đặc điểm; định dạng giá VND dễ đọc, xử lý giá null là “Liên hệ”. Tin không còn khả dụng không được trình bày như đang bán. Thêm trạng thái không có tin và ảnh thay thế khi ảnh lỗi. Tạo một bản ghi mẫu được đánh dấu rõ là dữ liệu minh họa để tôi thay, không tự bịa tin thật. Giữ giao diện dễ dùng trên điện thoại. Kiểm tra build và báo các tệp/lệnh tôi cần biết.
+```
+
+## Prompt 3 — Kênh liên hệ và biểu mẫu
+
+```text
+Thêm khu vực liên hệ với cấu hình tập trung cho số điện thoại và URL Zalo, Facebook Messenger, WhatsApp, Viber; để giá trị mẫu rỗng/dễ nhận biết, không tự bịa số hoặc URL. Ẩn nút cho kênh chưa cấu hình. Nút gọi dùng liên kết tel; các kênh còn lại mở liên kết chính thức ở tab mới với thuộc tính an toàn phù hợp. Thêm biểu mẫu tư vấn gồm tên tùy chọn, một phương thức liên hệ bắt buộc (số điện thoại hoặc kênh khách muốn dùng), bất động sản quan tâm tùy chọn, nội dung ngắn tùy chọn và ô đồng ý cho việc liên hệ/xử lý dữ liệu. Không yêu cầu dữ liệu nhạy cảm. Chưa giả vờ lưu vào CSDL; để biểu mẫu có giao diện trạng thái và ghi rõ sẽ nối với backend ở bước sau. Báo rõ rằng tin nhắn gửi qua ứng dụng ngoài website không tự động được lưu. Thêm kiểm tra nhập liệu thân thiện và kiểm tra build.
+```
+
+## Prompt 4 — Tạo schema và bảo vệ Supabase
+
+```text
+Hãy tạo migration SQL cho Supabase/PostgreSQL để lưu yêu cầu tư vấn vào bảng leads. Chỉ lưu dữ liệu tối thiểu: id, created_at, tên tùy chọn, phương thức liên hệ, giá trị liên hệ, property_id tùy chọn, message tùy chọn, consent và trạng thái xử lý nội bộ. Thêm ràng buộc độ dài/giá trị hợp lệ và chỉ mục cần thiết. Bật Row Level Security. Thiết kế sao cho khách truy cập công khai không thể đọc, cập nhật hay xóa leads; không tạo chính sách SELECT công khai. Việc ghi dữ liệu công khai sẽ đi qua Supabase Edge Function dùng secret phía máy chủ. Không đặt khóa, URL thật, dữ liệu cá nhân hay thông tin đăng nhập vào tệp SQL hoặc mã nguồn. Giải thích cách chạy migration và cách kiểm tra quyền, nhưng không thực thi thao tác phá hủy dữ liệu có sẵn. Nêu rõ các giới hạn chống spam cần cấu hình và xác minh riêng.
+```
+
+## Prompt 5 — Edge Function và kết nối biểu mẫu
+
+```text
+Tạo Supabase Edge Function để nhận yêu cầu từ biểu mẫu và ghi vào bảng leads. Function phải xác thực phương thức/request body, giới hạn kích thước và độ dài các trường, kiểm tra consent, chỉ nhận các trường cho phép, không tin property_id hoặc bất kỳ dữ liệu nào từ trình duyệt, trả lỗi phù hợp khi không ghi được và không ghi nội dung liên hệ vào log. Dùng secret SUPABASE_URL và SUPABASE_SERVICE_ROLE_KEY được cấu hình trong Supabase Function Secrets; tuyệt đối không đặt service_role/secret trong frontend, tệp public, Git hay biến môi trường có tiền tố NEXT_PUBLIC_. Cập nhật frontend để gọi Function và hiển thị trạng thái đang gửi/thành công/thất bại; chống bấm gửi lặp. Không nói “đã gửi” nếu Function trả lỗi. Hãy hướng dẫn cấu hình secrets và deploy bằng placeholder, không yêu cầu tôi dán khóa vào cuộc trò chuyện. Nêu giải pháp giới hạn tốc độ/chống bot phù hợp, không tuyên bố đã có nếu chưa cấu hình. Chạy kiểm tra/build và chỉ ra cách kiểm thử an toàn bằng dữ liệu giả.
+```
+
+## Prompt 6 — Rà soát trước phát hành
+
+```text
+Rà soát website bất động sản hiện tại trước khi phát hành. Kiểm tra luồng biểu mẫu từ trình duyệt đến Edge Function đến bảng Supabase, lỗi mạng, xác thực dữ liệu, consent, gửi lặp, nội dung thành công/thất bại, quyền RLS và việc không có secret/service_role trong bundle frontend hoặc Git. Kiểm tra link liên hệ, trang danh sách/chi tiết, ảnh lỗi, tin đã bán, responsive điện thoại, nhãn biểu mẫu/khả năng dùng bàn phím, tiêu đề và mô tả trang. Không sửa ngoài phạm vi. Chỉ ra vấn đề theo mức độ và sửa các lỗi trực tiếp thuộc phạm vi sau khi giải thích ngắn. Chạy lint/test/build sẵn có; báo lệnh đã chạy và kết quả chính xác. Không dùng dữ liệu khách hàng thật và không in giá trị secrets ra màn hình.
+```
