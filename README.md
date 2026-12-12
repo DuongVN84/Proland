@@ -26,6 +26,7 @@ Website giới thiệu bất động sản bằng tiếng Việt, tối ưu cho 
 - Danh sách công khai ở `/bat-dong-san/`; mỗi tin `available` có trang chi tiết `/bat-dong-san/<id>/`. Đổi nội dung/ảnh/trạng thái cần build và phát hành lại.
 - Ảnh công khai đặt trong `public/properties/<id>/`. Chỉ dùng ảnh đã được phép đăng và đã kiểm tra metadata/vị trí.
 - Điện thoại và liên kết liên hệ nằm trong [data/contact.json](./data/contact.json). Để trống kênh nào thì website sẽ không hiển thị nút cho kênh đó.
+- Biểu mẫu tư vấn hiện chỉ kiểm tra thông tin trên trình duyệt; chưa gửi hoặc lưu dữ liệu. Backend sẽ được nối ở bước sau. Tin nhắn gửi trực tiếp qua Zalo, Messenger, WhatsApp hoặc Viber không tự động được website ghi nhận.
 - Không đưa giấy tờ, thông tin khách hàng hoặc khóa bí mật vào `public/` hay các tệp JSON công khai. Tài liệu gốc trong `docs/data-samples/` được Git bỏ qua.
 
 ## Kiểm tra và build website tĩnh

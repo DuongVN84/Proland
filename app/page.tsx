@@ -2,6 +2,7 @@ import Link from "next/link";
 import contact from "../data/contact.json";
 import { availableProperties } from "../lib/properties";
 import { PropertyCard } from "../components/property-card";
+import { ConsultationForm } from "../components/consultation-form";
 
 function ContactLinks() {
   const links = [
@@ -54,6 +55,11 @@ function ContactLinks() {
 }
 
 export default function Home() {
+  const contactableProperties = availableProperties.map(({ id, title }) => ({
+    id,
+    title,
+  }));
+
   return (
     <>
       <header className="site-header">
@@ -178,7 +184,7 @@ export default function Home() {
 
         <section className="contact-section" id="lien-he">
           <div className="contact-section__inner">
-            <div>
+            <div className="contact-section__intro">
               <p className="section-kicker section-kicker--light">
                 BẠN ĐANG TÌM KIẾM?
               </p>
@@ -190,8 +196,13 @@ export default function Home() {
               <p className="contact-section__description">
                 Chọn kênh thuận tiện để trao đổi về nhu cầu của bạn.
               </p>
+              <ContactLinks />
+              <p className="contact-section__message-note">
+                Tin nhắn gửi trực tiếp qua ứng dụng ngoài website không được
+                website tự động ghi nhận.
+              </p>
             </div>
-            <ContactLinks />
+            <ConsultationForm properties={contactableProperties} />
           </div>
           <div className="contact-section__decoration" aria-hidden="true">
             <span />
