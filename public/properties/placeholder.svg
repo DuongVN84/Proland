@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title description">
+  <title id="title">Ảnh bất động sản đang được cập nhật</title>
+  <desc id="description">Ảnh minh họa thay thế khi ảnh bất động sản chưa tải được.</desc>
+  <rect width="1200" height="800" fill="#e8efe7"/>
+  <path d="M0 575h1200v225H0z" fill="#d2dfd0"/>
+  <path d="M260 575l120-230h440l120 230z" fill="#b9c9b6" stroke="#71836f" stroke-width="8"/>
+  <path d="M490 345v230m220-230v230" stroke="#71836f" stroke-width="5" stroke-dasharray="14 14"/>
+  <text x="600" y="690" text-anchor="middle" fill="#344b38" font-family="Arial, sans-serif" font-size="44">ẢNH ĐANG ĐƯỢC CẬP NHẬT</text>
+</svg>

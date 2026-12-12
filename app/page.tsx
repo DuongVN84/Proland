@@ -1,56 +1,7 @@
-import Image from "next/image";
+import Link from "next/link";
 import contact from "../data/contact.json";
-import { availableProperties, type Property } from "../lib/properties";
-
-function formatPrice(property: Property) {
-  if (property.price === null) {
-    return "Liên hệ";
-  }
-
-  return new Intl.NumberFormat("vi-VN", {
-    style: "currency",
-    currency: property.currency,
-    maximumFractionDigits: 0,
-  }).format(property.price);
-}
-
-function propertyTypeLabel(type: Property["type"]) {
-  return type === "land" ? "Đất" : "Nhà";
-}
-
-function PropertyCard({ property }: { property: Property }) {
-  const image = property.images[0];
-
-  return (
-    <article className="property-card">
-      <div className="property-card__image">
-        {image ? (
-          <Image
-            src={image}
-            alt={property.title}
-            fill
-            sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
-          />
-        ) : (
-          <div className="property-card__image-empty" aria-label="Chưa có ảnh">
-            Ảnh đang được cập nhật
-          </div>
-        )}
-        <span className="property-card__type">
-          {propertyTypeLabel(property.type)}
-        </span>
-      </div>
-      <div className="property-card__body">
-        <p className="property-card__location">{property.location.displayText}</p>
-        <h3>{property.title}</h3>
-        <div className="property-card__details">
-          <span>{property.areaM2.toLocaleString("vi-VN")} m²</span>
-          <strong>{formatPrice(property)}</strong>
-        </div>
-      </div>
-    </article>
-  );
-}
+import { availableProperties } from "../lib/properties";
+import { PropertyCard } from "../components/property-card";
 
 function ContactLinks() {
   const links = [
@@ -115,7 +66,7 @@ export default function Home() {
           <span>proland</span>
         </a>
         <nav className="main-nav" aria-label="Điều hướng chính">
-          <a href="#bat-dong-san">Bất động sản</a>
+          <Link href="/bat-dong-san/">Bất động sản</Link>
           <a href="#ve-chung-toi">Giới thiệu</a>
           <a className="nav-contact" href="#lien-he">
             Liên hệ <span aria-hidden="true">↗</span>
@@ -140,9 +91,9 @@ export default function Home() {
               hơn trong mỗi quyết định.
             </p>
             <div className="hero__actions">
-              <a className="button button--primary" href="#bat-dong-san">
+              <Link className="button button--primary" href="/bat-dong-san/">
                 Khám phá bất động sản <span aria-hidden="true">↓</span>
-              </a>
+              </Link>
               <a className="text-link" href="#lien-he">
                 Trao đổi với chúng tôi <span aria-hidden="true">↗</span>
               </a>
@@ -195,9 +146,14 @@ export default function Home() {
                 <p className="section-kicker">DANH SÁCH ĐANG MỞ BÁN</p>
                 <h2>Bất động sản nổi bật</h2>
               </div>
-              <span className="listing-count">
-                {availableProperties.length.toString().padStart(2, "0")} tin
-              </span>
+              <div className="section-heading__actions">
+                <span className="listing-count">
+                  {availableProperties.length.toString().padStart(2, "0")} tin
+                </span>
+                <Link className="text-link" href="/bat-dong-san/">
+                  Xem tất cả <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
             </div>
             {availableProperties.length > 0 ? (
               <div className="property-grid">
