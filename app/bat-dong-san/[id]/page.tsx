@@ -7,7 +7,6 @@ import {
   formatArea,
   formatPrice,
   getAvailablePropertyById,
-  properties,
   propertyTypeLabel,
 } from "../../../lib/properties";
 
@@ -18,12 +17,9 @@ type PropertyDetailsPageProps = {
 };
 
 export function generateStaticParams() {
-  const recordsToBuild =
-    availableProperties.length > 0 ? availableProperties : properties;
-
-  // Static export requires at least one param; non-public records render as 404.
-  return recordsToBuild.length > 0
-    ? recordsToBuild.map((property) => ({ id: property.id }))
+  // Keep a private sentinel route when no public listing exists.
+  return availableProperties.length > 0
+    ? availableProperties.map((property) => ({ id: property.id }))
     : [{ id: "__no-listings__" }];
 }
 

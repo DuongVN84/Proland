@@ -68,14 +68,17 @@ Cloudflare có thể tạo preview deployment cho thay đổi. Không kết nố
 
 ## E. Chuyển website tĩnh sang VPS tự thuê
 
-Static export có thể phục vụ bởi web server bất kỳ. Tham khảo [Next.js Static Exports](https://nextjs.org/docs/app/guides/static-exports) và [Cloudflare hướng dẫn deploy Next.js static site](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/).
+Static export có thể phục vụ bởi web server bất kỳ. Dự án hiện dùng `npm run build` và xuất nguyên bản vào `out/`; Dockerfile/Nginx phục vụ chính thư mục đó, không dựng Next.js server và không thay backend Supabase. Tham khảo [Next.js Static Exports](https://nextjs.org/docs/app/guides/static-exports) và [Cloudflare hướng dẫn deploy Next.js static site](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/).
 
 1. Giữ mã nguồn, JSON, ảnh, migration và Function trong kho Git; không phụ thuộc tính năng runtime độc quyền của Cloudflare Pages.
-2. Build production để tạo `out/`. Có thể dùng Docker multi-stage: giai đoạn đầu cài dependencies và chạy build; giai đoạn cuối dùng Nginx/Caddy phục vụ nội dung trong `out/`. Dockerfile do dự án tạo cần copy đúng thư mục output.
-3. Đưa container lên VPS, chỉ mở cổng web cần thiết; trỏ DNS tên miền về VPS và bật HTTPS bằng Caddy hoặc Nginx + chứng chỉ TLS.
-4. Giữ biến URL API ngoài mã nguồn. Nếu tiếp tục dùng Supabase, cấu hình website gọi Supabase Edge Function, cập nhật CORS với tên miền mới và giữ secrets trong Supabase.
-5. Nếu muốn bỏ phụ thuộc vào Edge Function, triển khai API riêng (ví dụ Axum/Rust) ở VPS; API đó gọi Supabase/PostgreSQL từ server bằng secret được lưu trong secret manager/biến môi trường máy chủ, không nằm trong frontend. Bổ sung kiểm tra dữ liệu, rate limit, log an toàn, backup/monitoring và cập nhật bảo mật.
-6. Chạy cùng checklist kiểm thử như Cloudflare Pages: đường dẫn chi tiết, ảnh, HTTPS, biểu mẫu, quyền RLS, lead thử và khôi phục khi deploy lỗi.
+2. Tạo `out/` bằng `npm ci` rồi `npm run build`. Xác nhận `out/index.html` tồn tại trước khi đóng gói.
+3. Từ thư mục dự án, chạy `docker build -t proland-static .`; Dockerfile sao chép `out/` đã build vào Nginx. `.dockerignore` chỉ cho `out/` và `nginx.conf` vào build context.
+4. Chạy thử bằng `docker run --rm -p 8080:80 proland-static`, mở `http://localhost:8080`, kiểm tra trang chủ, `/bat-dong-san/`, trang chi tiết dạng `/bat-dong-san/<id>/` và trang 404. Nginx dùng `index.html` trong thư mục route, không fallback mọi đường dẫn về trang chủ.
+5. Đưa container lên VPS, chỉ mở cổng web cần thiết; trỏ DNS tên miền về VPS và bật HTTPS bằng Caddy hoặc reverse proxy Nginx. Cấu hình HSTS ở nơi kết thúc TLS sau khi HTTPS hoạt động.
+6. Giá trị `NEXT_PUBLIC_*` được nhúng khi build và không phải secrets; truyền URL API/publishable key/Turnstile sitekey qua môi trường build phù hợp. Không đưa service_role, secret key, `.env.local` hay dữ liệu khách vào Docker image.
+7. Nếu tiếp tục dùng Supabase, giữ Edge Function làm backend, cập nhật CORS theo origin mới và giữ secrets trong Supabase.
+8. Nếu muốn bỏ phụ thuộc vào Edge Function, triển khai API riêng (ví dụ Axum/Rust) ở VPS; API đó gọi Supabase/PostgreSQL từ server bằng secret được lưu trong secret manager/biến môi trường máy chủ, không nằm trong frontend. Bổ sung kiểm tra dữ liệu, rate limit, log an toàn, backup/monitoring và cập nhật bảo mật.
+9. Chạy cùng checklist kiểm thử như Cloudflare Pages: đường dẫn chi tiết, ảnh, HTTPS, biểu mẫu, quyền RLS, lead thử và khôi phục khi deploy lỗi.
 
 **Lưu ý:** VPS “tự thuê” thường không miễn phí và bạn chịu trách nhiệm cập nhật hệ điều hành, firewall, TLS, sao lưu, uptime và khôi phục. Đừng tự host PostgreSQL/Supabase chỉ để tiết kiệm vài thao tác nếu chưa có kinh nghiệm vận hành dữ liệu.
 
@@ -86,6 +89,7 @@ Static export có thể phục vụ bởi web server bất kỳ. Tham khảo [Ne
 - Không có truy vấn CSDL nhà đất lúc chạy. Đây là chủ ý để nội dung tin vẫn đọc từ thư mục.
 - `NEXT_PUBLIC_*` là thông tin công khai trong browser bundle; chỉ dùng cho URL/API key được thiết kế để công khai.
 - CORS không bảo vệ endpoint trước ứng dụng gọi trực tiếp. Function public cần xác thực, chống spam/rate limit và chính sách dữ liệu tối thiểu.
+- Nginx image phục vụ tệp tĩnh, không chạy Next.js runtime hoặc Supabase Function; Docker Engine cần có sẵn để build/chạy container. HTTPS, sao lưu máy chủ, cập nhật image và giám sát vẫn là trách nhiệm người vận hành.
 
 ## Liên kết tài liệu chính thức
 
