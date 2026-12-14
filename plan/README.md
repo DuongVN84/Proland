@@ -18,6 +18,7 @@ Bộ tài liệu này dành cho người mới lập trình, muốn giới thi�
 3. [Prompts thực hành](./03-prompts.md) — sao chép từng prompt vào trợ lý lập trình, làm lần lượt và kiểm tra kết quả trước khi sang bước kế tiếp.
 4. [Triển khai Internet và máy chủ riêng](./04-trien-khai.md) — hướng dẫn Cloudflare Pages + Supabase Free, tên miền, kiểm tra sau phát hành và cách đóng gói để chuyển máy chủ.
 5. [Dữ liệu mẫu `properties.json`](../data/properties.json) — hai hồ sơ giả lập (một lô đất, một căn nhà), đang ở trạng thái nháp.
+6. [Migration và quyền bảng leads](../supabase/README.md) — tạo schema PostgreSQL, áp dụng an toàn và kiểm tra RLS/quyền truy cập.
 
 ## Trước khi bắt đầu
 

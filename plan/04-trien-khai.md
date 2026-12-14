@@ -36,7 +36,7 @@ Website là tĩnh nên không chạy Node.js thường trực ở Cloudflare Pag
 
 1. Tạo project Supabase; chọn khu vực gần phần lớn khách truy cập/đội ngũ của bạn nếu khu vực đó có sẵn.
 2. Lưu connection/dashboard access trong trình quản lý mật khẩu. Không chụp hoặc gửi khóa bí mật qua chat.
-3. Áp dụng migration tạo bảng `leads` và RLS. Kiểm tra bằng anon/public access rằng không thể đọc, cập nhật hoặc xóa lead.
+3. Làm theo [hướng dẫn migration leads](../supabase/README.md): xem lại schema, liên kết đúng project, áp dụng migration bằng Supabase CLI và xác minh quyền. Migration không tạo quyền đọc/ghi công khai; không có chính sách SELECT công khai.
 4. Triển khai Function `submit-lead` theo hướng dẫn Supabase hiện hành. Chỉ Function dùng service-role secret để insert sau khi đã xác thực/kiểm tra dữ liệu; không cấp khóa đó cho website.
 5. Vì khách chưa đăng nhập nhưng cần gửi biểu mẫu, Function có thể cần cấu hình không yêu cầu JWT. Chỉ làm vậy sau khi Function giới hạn dữ liệu nhận, kiểm tra consent, áp dụng giới hạn/chống spam và không trả dữ liệu khách về trình duyệt. URL Function vốn công khai; CORS không phải cơ chế xác thực và không ngăn được script gọi thẳng endpoint.
 6. Cấu hình Function chỉ cho phép origin cần thiết: tên miền `pages.dev` dùng thử và tên miền chính thức khi có. Thêm `localhost` trong giai đoạn phát triển; không dùng wildcard `*` như giải pháp bảo mật cho production. CORS là chính sách cho trình duyệt, không thay thế rate limit/chống bot.
