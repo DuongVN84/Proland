@@ -37,11 +37,11 @@ Website là tĩnh nên không chạy Node.js thường trực ở Cloudflare Pag
 1. Tạo project Supabase; chọn khu vực gần phần lớn khách truy cập/đội ngũ của bạn nếu khu vực đó có sẵn.
 2. Lưu connection/dashboard access trong trình quản lý mật khẩu. Không chụp hoặc gửi khóa bí mật qua chat.
 3. Làm theo [hướng dẫn migration leads](../supabase/README.md): xem lại schema, liên kết đúng project, áp dụng migration bằng Supabase CLI và xác minh quyền. Migration không tạo quyền đọc/ghi công khai; không có chính sách SELECT công khai.
-4. Triển khai Function `submit-lead` theo hướng dẫn Supabase hiện hành. Chỉ Function dùng service-role secret để insert sau khi đã xác thực/kiểm tra dữ liệu; không cấp khóa đó cho website.
-5. Vì khách chưa đăng nhập nhưng cần gửi biểu mẫu, Function có thể cần cấu hình không yêu cầu JWT. Chỉ làm vậy sau khi Function giới hạn dữ liệu nhận, kiểm tra consent, áp dụng giới hạn/chống spam và không trả dữ liệu khách về trình duyệt. URL Function vốn công khai; CORS không phải cơ chế xác thực và không ngăn được script gọi thẳng endpoint.
-6. Cấu hình Function chỉ cho phép origin cần thiết: tên miền `pages.dev` dùng thử và tên miền chính thức khi có. Thêm `localhost` trong giai đoạn phát triển; không dùng wildcard `*` như giải pháp bảo mật cho production. CORS là chính sách cho trình duyệt, không thay thế rate limit/chống bot.
-7. Với trang công khai nhận lead, cân nhắc Cloudflare Turnstile (hoặc giải pháp tương đương): trình duyệt gửi token, Function xác minh token bằng secret ở phía máy chủ. Không đánh dấu chống bot là đã hoạt động nếu chỉ thêm widget phía giao diện mà chưa xác minh ở Function.
-8. Thử gửi một lead giả và xác nhận nó xuất hiện trong Dashboard Supabase; thử truy cập đọc bảng bằng quyền công khai và xác nhận bị từ chối. Xóa lead thử sau khi xác nhận.
+4. Deploy Function `submit-lead` theo [hướng dẫn Supabase](../supabase/README.md). Vì khách chưa đăng nhập, Function này dùng `verify_jwt = false` riêng cho endpoint nhận form. Endpoint công khai; publishable key không xác thực người gọi. Chỉ mở cho khách sau khi Turnstile server-side, rate-limit, xác thực dữ liệu, giới hạn body và giám sát đã được cấu hình.
+5. Chỉ Function dùng `SUPABASE_SERVICE_ROLE_KEY` để insert; tuyệt đối không cấp khóa đó cho website. Function chỉ lưu các trường cho phép, xác minh consent/property ID, giới hạn body, trả trạng thái lỗi rõ ràng và không ghi dữ liệu liên hệ vào log.
+6. CORS chỉ cho phép origin cần thiết: tên miền `pages.dev`/tên miền chính thức khi thực sự dùng. Thêm `localhost` chỉ ở môi trường phát triển; không dùng wildcard `*`. CORS không ngăn chương trình gọi trực tiếp endpoint.
+7. Xác nhận rate limit lấy IP từ header proxy tin cậy, giới hạn dùng chung Wi‑Fi/NAT không gây ảnh hưởng quá mức và có quy trình dọn HMAC IP cũ. Không mở public endpoint nếu header IP chưa được xác minh.
+8. Thử Function bằng test đơn vị và môi trường Supabase local với dữ liệu giả. Xác nhận lead thử xuất hiện ở môi trường thử nghiệm, request sai bị từ chối, khách công khai không đọc được bảng và production bundle không có service-role/secret. Không kiểm thử bằng dữ liệu khách thật.
 
 ## C. Đưa website lên Cloudflare Pages
 

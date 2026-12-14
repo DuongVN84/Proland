@@ -26,8 +26,8 @@ Website giới thiệu bất động sản bằng tiếng Việt, tối ưu cho 
 - Danh sách công khai ở `/bat-dong-san/`; mỗi tin `available` có trang chi tiết `/bat-dong-san/<id>/`. Đổi nội dung/ảnh/trạng thái cần build và phát hành lại.
 - Ảnh công khai đặt trong `public/properties/<id>/`. Chỉ dùng ảnh đã được phép đăng và đã kiểm tra metadata/vị trí.
 - Điện thoại và liên kết liên hệ nằm trong [data/contact.json](./data/contact.json). Để trống kênh nào thì website sẽ không hiển thị nút cho kênh đó.
-- Biểu mẫu tư vấn hiện chỉ kiểm tra thông tin trên trình duyệt; chưa gửi hoặc lưu dữ liệu. Backend sẽ được nối ở bước sau. Tin nhắn gửi trực tiếp qua Zalo, Messenger, WhatsApp hoặc Viber không tự động được website ghi nhận.
-- Migration Supabase cho yêu cầu tư vấn và hướng dẫn áp dụng/kiểm tra quyền nằm trong [supabase/README.md](./supabase/README.md). Chưa chạy migration lên project nào.
+- Biểu mẫu gửi qua Supabase Edge Function chỉ sau khi bạn cấu hình URL/key public/Turnstile ở `.env.local`, secrets của Function và deploy migration. Nếu chưa cấu hình, nút gửi bị khóa; không có dữ liệu giả được ghi. Tin nhắn gửi trực tiếp qua Zalo, Messenger, WhatsApp hoặc Viber không tự động được website ghi nhận.
+- Migration Supabase, Edge Function, cách cấu hình an toàn và hướng dẫn kiểm thử nằm trong [supabase/README.md](./supabase/README.md). Chưa cấu hình kết nối tới project Supabase của bạn.
 - Không đưa giấy tờ, thông tin khách hàng hoặc khóa bí mật vào `public/` hay các tệp JSON công khai. Tài liệu gốc trong `docs/data-samples/` được Git bỏ qua.
 
 ## Kiểm tra và build website tĩnh
@@ -39,6 +39,6 @@ npm run build
 Test-Path .\out\index.html
 ```
 
-Kết quả lệnh cuối cần là `True`. Thư mục `out/` có thể được tải lên Cloudflare Pages hoặc được phục vụ bằng Nginx/Caddy. Do đang dùng static export, website chưa có backend hoặc biểu mẫu lưu phản hồi.
+Kết quả lệnh cuối cần là `True`. Thư mục `out/` có thể được tải lên Cloudflare Pages hoặc được phục vụ bằng Nginx/Caddy. Giao diện được xuất tĩnh; việc lưu phản hồi dùng Supabase Edge Function bên ngoài. Chạy `npm run test:edge` để kiểm tra Function với mạng giả lập trước khi thử end-to-end.
 
 Xem [plan/README.md](./plan/README.md) để đọc hướng dẫn làm dữ liệu, kết nối Supabase và triển khai.

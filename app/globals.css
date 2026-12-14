@@ -9,6 +9,24 @@
   --white: #fff;
 }
 
+.consultation-form__challenge {
+  min-height: 65px;
+  max-width: 100%;
+}
+
+.consultation-form__submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+.consultation-form__submit:disabled:hover {
+  transform: none;
+}
+
+.consultation-form__status--success {
+  color: #345b2d;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -707,6 +725,12 @@ a:focus-visible {
   font-size: 13px;
   line-height: 1.65;
   margin: 0 0 22px;
+}
+
+.consultation-panel__intro a {
+  color: #345b2d;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .consultation-form {

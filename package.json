@@ -9,7 +9,8 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:edge": "node --experimental-strip-types --test supabase/functions/submit-lead/index.test.mjs"
   },
   "dependencies": {
     "next": "^16.5.1",

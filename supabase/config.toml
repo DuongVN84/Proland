@@ -1,0 +1,4 @@
+project_id = "proland"
+
+[functions.submit-lead]
+verify_jwt = false
